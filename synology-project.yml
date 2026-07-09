@@ -1,0 +1,14 @@
+services:
+  kankalanet:
+    image: ghcr.io/kankala/kankalanet:latest
+    container_name: kankalanet
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
+  portfolio-kankalanet:
+    image: ghcr.io/kankala/portfolio-kankalanet:latest
+    container_name: portfolio-kankalanet
+    ports:
+      - "3001:80"
+    restart: unless-stopped

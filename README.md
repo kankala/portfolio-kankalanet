@@ -73,7 +73,7 @@ Expected Synology mapping:
 portfolio.kankala.net -> localhost:3001 -> container:80
 ```
 
-For Synology deployment notes, see [`SYNOLOGY.md`](./SYNOLOGY.md).
+For Synology deployment notes, including the combined Container Manager Project file for `kankala.net` and `portfolio.kankala.net`, see [`SYNOLOGY.md`](./SYNOLOGY.md) and [`synology-project.yml`](./synology-project.yml).
 
 ## Content Policy
 

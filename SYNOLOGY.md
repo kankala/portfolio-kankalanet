@@ -9,6 +9,15 @@ Image: ghcr.io/kankala/portfolio-kankalanet:latest
 Port: 3001:80
 ```
 
+## Container Manager Project
+
+Use [`synology-project.yml`](./synology-project.yml) when running the main site and portfolio site together in one Synology Container Manager Project.
+
+```text
+kankala.net           -> 3000:80 -> ghcr.io/kankala/kankalanet:latest
+portfolio.kankala.net -> 3001:80 -> ghcr.io/kankala/portfolio-kankalanet:latest
+```
+
 ## Reverse Proxy
 
 ```text

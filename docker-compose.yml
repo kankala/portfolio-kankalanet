@@ -1,0 +1,7 @@
+services:
+  portfolio-kankalanet:
+    image: ghcr.io/kankala/portfolio-kankalanet:latest
+    build: .
+    ports:
+      - "3001:80"
+    restart: unless-stopped

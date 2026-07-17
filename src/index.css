@@ -15,6 +15,7 @@
 }
 
 html {
+  font-size: clamp(15px, 14.2px + 0.18vw, 18px);
   scroll-behavior: smooth;
 }
 
@@ -50,5 +51,15 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --page-max: clamp(1740px, 62vw, 2280px);
+  }
+
+  html {
+    font-size: clamp(18px, 10px + 0.42vw, 22px);
   }
 }

@@ -13,7 +13,23 @@ for (const marker of ['id="hero-title"', 'id="projects-title"', 'id="career-titl
   check(html.includes(marker), `index.html is missing required content: ${marker}`)
 }
 check(html.includes('<link rel="canonical" href="https://portfolio.kankala.net/"'), 'Canonical URL is missing.')
-check(html.includes('"@type":"ProfilePage"'), 'ProfilePage structured data is missing.')
+
+const structuredData = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+check(structuredData.length === 1, 'index.html must contain exactly one structured-data block.')
+for (const match of structuredData) {
+  try {
+    const schema = JSON.parse(match[1])
+    check(schema['@type'] === 'ProfilePage', 'Structured data must describe a ProfilePage.')
+    check(schema.url === 'https://portfolio.kankala.net/', 'Structured-data URL must match its canonical URL.')
+    check(schema.mainEntity?.['@type'] === 'Person', 'ProfilePage mainEntity must be a Person.')
+    check(schema.mainEntity?.name === '박민재', 'Person name must be 박민재.')
+    check(schema.mainEntity?.jobTitle === 'Full-stack / Golang Developer', `Person jobTitle is incorrect: ${schema.mainEntity?.jobTitle}`)
+    check(schema.mainEntity?.url === 'https://kankala.net/', 'Person URL must be kankala.net.')
+    check(schema.mainEntity?.sameAs?.includes('https://github.com/kankala'), 'Person sameAs must include GitHub.')
+  } catch {
+    failures.push('index.html structured data is not valid JSON.')
+  }
+}
 
 for (const asset of ['favicon.svg', 'og-image.svg', 'robots.txt', 'sitemap.xml']) {
   try {
@@ -30,4 +46,4 @@ check(sitemap.includes('<loc>https://portfolio.kankala.net/</loc>'), 'sitemap.xm
 check(sitemap.includes('<lastmod>2026-07-17</lastmod>'), 'sitemap.xml lastmod is missing or stale.')
 
 if (failures.length) throw new Error(`Build validation failed:\n- ${failures.join('\n- ')}`)
-console.log('Validated prerendered portfolio, metadata, crawler files, and public assets.')
+console.log('Validated prerendered portfolio, metadata, structured data, crawler files, and public assets.')

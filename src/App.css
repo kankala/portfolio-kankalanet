@@ -36,7 +36,9 @@
   z-index: 10;
   display: flex;
   min-height: 68px;
+  width: min(100%, var(--page-max));
   padding: 0 clamp(1rem, 4vw, 4rem);
+  margin-inline: auto;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);

@@ -3,21 +3,26 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "build": "tsc -b && vite build && tsx scripts/prerender.tsx && node scripts/validate-build.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:server": "node scripts/smoke-server.mjs"
   },
   "dependencies": {
-    "react": "latest",
-    "react-dom": "latest"
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "typescript": "next",
-    "vite": "latest",
-    "vite-plugin-svgr": "latest"
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "tsx": "4.23.1",
+    "typescript": "7.0.2",
+    "vite": "8.1.4"
   }
 }

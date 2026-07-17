@@ -1,4 +1,5 @@
 :root {
+  --page-max: 1680px;
   color: #142033;
   background: #eef2f6;
   font-family:
@@ -32,7 +33,22 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 3px solid #1f5eff;
+  outline-offset: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 ::selection {
   background: #1f5eff;
   color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

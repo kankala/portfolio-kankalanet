@@ -42,7 +42,15 @@ http://localhost:3001
 npm run build
 ```
 
-The build command runs TypeScript checking first, then creates the static output in `dist/`.
+The build command runs TypeScript checking, creates the static output, prerenders the portfolio content into `dist/index.html`, and validates SEO metadata and crawler files.
+
+The production nginx image can be checked with:
+
+```bash
+SMOKE_URL=http://127.0.0.1:3011/ npm run test:server
+```
+
+The smoke test verifies the prerendered home page, security headers, crawler files, favicon response, and real 404 handling.
 
 ## Container
 

@@ -1,4 +1,4 @@
-import './App.css'
+import React, { useEffect } from 'react'
 
 const email = 'kankala86@gmail.com'
 
@@ -116,17 +116,39 @@ const careers = [
 ]
 
 const projects = [
-  ['공공 수력 검침 시스템 웹 리뉴얼', '데스크톱 업무를 웹 기반 운영 화면으로 전환하고 gRPC-Web/Nginx 구조를 정리했습니다.'],
-  ['수력 고속저장 데이터 분석', '시계열 데이터, MQTT, 모니터링, k3s 배포 환경을 1인 총괄로 구축했습니다.'],
-  ['자동차 검사기기 소프트웨어', '검사 장비 통신, Windows 응용 프로그램, 설치 배포 흐름까지 연결했습니다.'],
-  ['해외 자동차 검사 솔루션', '해외 현장 테스트, 번역/소통, 운영 안정화와 유지보수를 수행했습니다.'],
-  ['광선로 절체 모니터링', 'Modbus/TCP 기반 제어와 WebView 운영 화면을 구현했습니다.'],
-  ['DID 광고 솔루션', '광고 편성, 관리자 기능, 디바이스 상태 확인과 원격 업데이트 흐름을 개발했습니다.'],
-  ['통신판매 ERP', '딜러별 홈페이지, 관리자, 상품/회원 관리, 도메인 운영을 구축했습니다.'],
-  ['LG.COM 성능 개선 TF', '정적 분석과 RUM 데이터를 기반으로 렌더링 및 리소스 로딩 병목을 분석했습니다.'],
+  {
+    number: '01',
+    period: '2025',
+    title: '공공 수력 검침 시스템 웹 리뉴얼',
+    problem: 'C# 데스크톱 중심 업무를 브라우저에서 운영할 수 있는 구조로 전환해야 했습니다.',
+    role: 'React 아키텍처, 공통 컴포넌트, API 클라이언트와 Nginx 운영 구성을 담당했습니다.',
+    decisions: ['grpc-web 대안 비교 후 브라우저 직접 호출 방식 채택', '페이지·도메인·공통 계층 분리', '캐시·압축·보안 헤더 운영 기준 정리'],
+    result: '화면과 통신 계층의 책임을 분리해 기능 추가와 유지보수가 가능한 웹 기반을 마련했습니다.',
+    tags: ['React', 'TypeScript', 'gRPC-Web', 'Nginx'],
+  },
+  {
+    number: '02',
+    period: '2025',
+    title: '수력 고속저장 데이터 분석 시스템',
+    problem: '실시간 수집 데이터의 송수신, 저장, 분석, 모니터링과 현장 배포를 하나의 시스템으로 연결해야 했습니다.',
+    role: '요구사항 분석부터 Golang/React 개발, 시계열 저장소, Windows·Linux 배포 환경까지 1인 총괄로 수행했습니다.',
+    decisions: ['MQTT와 Socket 기반 실시간 처리 구조', 'InfluxDB 시계열 저장', 'k3s·Docker Compose 배포와 Prometheus·Grafana 관측'],
+    result: '수집부터 운영 가시성까지 한 흐름으로 확인할 수 있는 현장형 시스템을 구축했습니다.',
+    tags: ['Golang', 'MQTT', 'InfluxDB', 'k3s', 'Grafana'],
+  },
+  {
+    number: '03',
+    period: '2018 - 2024',
+    title: '자동차 검사기기 및 해외 솔루션',
+    problem: '여러 검사 장비의 서로 다른 통신 방식과 해외 현장의 설치·운영 조건을 함께 지원해야 했습니다.',
+    role: '장비 통신, Golang 백엔드, Wails/Angular 화면, 데이터베이스와 설치 배포를 장기간 총괄했습니다.',
+    decisions: ['RS232·RS422·WebSocket·Win32 API 장비 통신', 'Wails 기반 경량 데스크톱 앱', 'NSIS 설치 및 업데이트 흐름 자동화'],
+    result: '필리핀·베트남·몽골 현장에서 테스트와 유지보수를 이어갈 수 있는 운영 기반을 제공했습니다.',
+    tags: ['Golang', 'Wails', 'Angular', 'Win32 API', 'NSIS'],
+  },
 ]
 
-const skillGroups = [
+const skillGroups: Array<[string, string[]]> = [
   ['Backend', ['Golang', 'Node.js', 'Java Spring', 'REST API', 'gRPC-Web', 'Protocol Buffers']],
   ['Frontend', ['React', 'TypeScript', 'Angular', 'AngularJS', 'Vue.js', 'Vite', 'Next.js']],
   ['Infra / DevOps', ['Docker', 'Docker Compose', 'Kubernetes', 'k3s', 'Helm', 'AWS', 'Nginx', 'Jenkins', 'GitLab CI/CD']],
@@ -135,23 +157,39 @@ const skillGroups = [
   ['Industrial / Desktop', ['MQTT', 'Modbus', 'TCP/IP', 'Socket', 'RS232', 'RS422', 'Win32 API', 'Wails', 'NSIS']],
 ]
 
-const certifications = ['정보처리기능사', 'OCJP', '정보기기운용기능사', '워드프로세서 1급', 'JAVA 스마트 웹 개발자 과정']
+const certifications = ['정보처리기능사', 'OCJP', '정보기기운용기능사', '워드프로세서 1급']
+const education = ['JAVA 스마트 웹 개발자 과정']
 
-function App() {
+function ExternalLabel() {
+  return <span className="visually-hidden">새 창에서 열림</span>
+}
+
+export function App() {
+  useEffect(() => {
+    const id = decodeURIComponent(globalThis.location.hash.slice(1))
+    if (!id) return
+
+    void document.fonts.ready.then(() => {
+      document.getElementById(id)?.scrollIntoView()
+    })
+  }, [])
+
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
       <header className="site-header">
         <a className="brand" href="/">박민재</a>
         <nav aria-label="포트폴리오 섹션">
           <a href="#profile">요약</a>
-          <a href="#career">경력</a>
           <a href="#projects">프로젝트</a>
+          <a href="#career">경력</a>
           <a href="#skills">기술</a>
           <a href="#contact">연락</a>
         </nav>
       </header>
 
-      <section className="hero" aria-labelledby="hero-title">
+      <main id="main-content" tabIndex={-1}>
+      <section className="hero" aria-labelledby="hero-title" id="top">
         <div className="hero__copy">
           <p className="eyebrow">Portfolio dossier</p>
           <h1 id="hero-title">서비스와 현장을 함께 이해하는 풀스택/Golang 개발자</h1>
@@ -160,8 +198,8 @@ function App() {
           </p>
           <div className="hero__actions">
             <a className="button button--primary" href={`mailto:${email}`}>이메일 문의</a>
-            <a className="button" href="https://kankala.net" rel="noreferrer" target="_blank">메인 사이트</a>
-            <a className="button" href="https://github.com/kankala" rel="noreferrer" target="_blank">GitHub</a>
+            <a className="button" href="https://kankala.net" rel="noreferrer" target="_blank">메인 사이트 <ExternalLabel /></a>
+            <a className="button" href="https://github.com/kankala" rel="noreferrer" target="_blank">GitHub <ExternalLabel /></a>
           </div>
         </div>
         <aside className="hero__dossier" aria-label="핵심 요약">
@@ -195,9 +233,35 @@ function App() {
         </div>
       </section>
 
+      <section className="section" id="projects" aria-labelledby="projects-title">
+        <p className="eyebrow">Selected Projects</p>
+        <h2 id="projects-title">기술 목록보다, 문제를 끝까지 해결한 과정</h2>
+        <p className="section-lead">공개 가능한 범위에서 목표, 담당 범위, 기술 선택과 운영 결과를 중심으로 정리했습니다.</p>
+        <div className="project-grid">
+          {projects.map((project) => (
+            <article key={project.title}>
+              <div className="project-card__meta"><span>{project.number}</span><span>{project.period}</span></div>
+              <h3>{project.title}</h3>
+              <dl className="project-facts">
+                <div><dt>Problem</dt><dd>{project.problem}</dd></div>
+                <div><dt>Role</dt><dd>{project.role}</dd></div>
+                <div><dt>Result</dt><dd>{project.result}</dd></div>
+              </dl>
+              <ul className="decision-list" aria-label={`${project.title} 핵심 기술 결정`}>
+                {project.decisions.map((decision) => <li key={decision}>{decision}</li>)}
+              </ul>
+              <ul className="tag-list" aria-label={`${project.title} 기술 키워드`}>
+                {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section" id="career" aria-labelledby="career-title">
         <p className="eyebrow">Career Timeline</p>
-        <h2 id="career-title">최근 경험부터 실제 담당 범위 중심으로 정리했습니다.</h2>
+        <h2 id="career-title">주요 경력과 실제 담당 범위</h2>
+        <p className="section-lead">2014년부터 웹, 산업 장비, 인프라 운영을 오가며 맡은 핵심 업무를 최근 순으로 정리했습니다.</p>
         <div className="timeline">
           {careers.map((career) => (
             <article className="timeline-card" key={`${career.company}-${career.period}`}>
@@ -208,29 +272,12 @@ function App() {
               <div className="timeline-card__body">
                 <h3>{career.title}</h3>
                 <ul className="point-list">
-                  {career.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
+                  {career.points.map((point) => <li key={point}>{point}</li>)}
                 </ul>
                 <ul className="tag-list" aria-label={`${career.title} 기술 키워드`}>
-                  {career.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
+                  {career.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section" id="projects" aria-labelledby="projects-title">
-        <p className="eyebrow">Selected Projects</p>
-        <h2 id="projects-title">반복해서 맡아온 문제 유형</h2>
-        <div className="project-grid">
-          {projects.map(([title, text]) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
             </article>
           ))}
         </div>
@@ -258,11 +305,10 @@ function App() {
           <p className="eyebrow">Certifications / Education</p>
           <h2 id="cert-title">공개 가능한 자격 및 교육</h2>
         </div>
-        <ul className="cert-list">
-          {certifications.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <div className="credentials">
+          <div><h3>Certifications</h3><ul className="cert-list">{certifications.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          <div><h3>Education</h3><ul className="cert-list">{education.map((item) => <li key={item}>{item}</li>)}</ul></div>
+        </div>
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
@@ -270,11 +316,25 @@ function App() {
         <h2 id="contact-title">프로젝트 범위와 운영 조건을 함께 정리하겠습니다.</h2>
         <div className="contact__links">
           <a href={`mailto:${email}`}>{email}</a>
-          <a href="https://kankala.net" rel="noreferrer" target="_blank">kankala.net</a>
-          <a href="https://github.com/kankala" rel="noreferrer" target="_blank">github.com/kankala</a>
+          <a href="https://kankala.net" rel="noreferrer" target="_blank">kankala.net <ExternalLabel /></a>
+          <a href="https://github.com/kankala" rel="noreferrer" target="_blank">github.com/kankala <ExternalLabel /></a>
         </div>
       </section>
-    </main>
+      </main>
+      <footer className="site-footer">
+        <div><strong>박민재</strong><p>Golang · Full-stack · Infra · Industrial Systems</p></div>
+        <a href="#top">맨 위로</a>
+        <details className="privacy-notice">
+          <summary>개인정보·방문 통계 안내</summary>
+          <div>
+            <p>이 사이트는 개인정보를 직접 입력받는 양식을 제공하지 않습니다. 이메일로 전달한 정보는 문의 응답에 필요한 범위에서만 처리됩니다.</p>
+            <p>서비스 품질 확인을 위해 Cloudflare의 보안·전송 및 집계형 방문 통계 기능이 사용될 수 있습니다. 외부 서비스에는 각 서비스의 개인정보처리방침이 적용됩니다.</p>
+            <p><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare 개인정보처리방침 <ExternalLabel /></a></p>
+          </div>
+        </details>
+        <small>© 2026 Park Minjae. Last updated July 2026.</small>
+      </footer>
+    </>
   )
 }
 

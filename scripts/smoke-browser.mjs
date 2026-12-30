@@ -39,8 +39,8 @@ try {
 
     if (state.overflow > 1) failures.push(`/ ${width}px overflows by ${state.overflow}px.`)
     if (state.h1 !== 1) failures.push(`/ ${width}px rendered ${state.h1} h1 elements.`)
-    if (state.projects !== 3) failures.push(`/ ${width}px rendered ${state.projects} project cards.`)
-    if (state.timelineCards !== 7) failures.push(`/ ${width}px rendered ${state.timelineCards} timeline cards.`)
+    if (state.projects !== 5) failures.push(`/ ${width}px rendered ${state.projects} project cards.`)
+    if (state.timelineCards !== 9) failures.push(`/ ${width}px rendered ${state.timelineCards} timeline cards.`)
     if (width >= 1400 && state.rootFont < 16) failures.push(`/ ${width}px root font did not scale: ${state.rootFont}px.`)
     if (width >= 2000 && state.rootFont < 18) failures.push(`/ ${width}px ultra-wide root font did not scale: ${state.rootFont}px.`)
     if (width >= 2000 && state.headerWidth > 2281) failures.push(`/ ${width}px content cap exceeded: ${state.headerWidth}px.`)

@@ -3,9 +3,9 @@ import React, { useEffect } from 'react'
 const email = 'kankala86@gmail.com'
 
 const summaryStats = [
-  { value: '12년', label: '개발 및 운영 경험' },
+  { value: '12년 6개월', label: '개발 및 운영 경험' },
   { value: '1인 총괄', label: '요구사항부터 배포까지' },
-  { value: 'Golang', label: '서버, API, WebView 앱' },
+  { value: 'Go · Java', label: '서버, API, 웹 애플리케이션' },
   { value: 'Infra', label: 'AWS, Kubernetes, Nginx' },
 ]
 
@@ -15,8 +15,8 @@ const strengths = [
     text: '요구사항 분석, 시스템 설계, DB, 프론트엔드, 백엔드, 배포와 운영 확인까지 한 흐름으로 정리합니다.',
   },
   {
-    title: 'Golang Backend',
-    text: 'API 서버, GPS 서버, 장비 연동 서버, Wails/WebView 기반 경량 응용 프로그램을 Golang 중심으로 구현했습니다.',
+    title: 'Go / Java Backend',
+    text: 'Go로 API·장비 연동 서버와 Wails 앱을 구현했고, Java/Spring으로 금융 서비스의 백엔드와 JSP 화면을 개발했습니다.',
   },
   {
     title: 'Infra / SRE',
@@ -29,6 +29,30 @@ const strengths = [
 ]
 
 const careers = [
+  {
+    period: '2026.09 - 2026.12',
+    company: '키움저축은행',
+    title: '모바일 대출 서비스 개발 및 개선 · 프리랜서',
+    points: [
+      'Java/Spring MVC 백엔드와 JSP 화면을 담당하고, 중단한 대출 신청을 이어서 진행할 수 있도록 구현',
+      '전자약정 흐름과 본인인증·대출 API 연계, 신청 단계 검증 및 오류 처리',
+      '하이브리드 앱·외부 브라우저 간 화면 복귀와 iOS Safari 호환성 개선',
+      '상품별 입력 검증을 보완하고 중복 SQL 조회와 불필요한 화면 이벤트 호출을 줄임',
+    ],
+    tags: ['Java', 'Spring MVC', 'MyBatis', 'Oracle', 'JSP/JSTL', 'Tomcat'],
+  },
+  {
+    period: '2026.07 - 2026.08',
+    company: '마이데이터',
+    title: '사내 통합 모니터링 플랫폼 개발 및 안정화 · 프리랜서',
+    points: [
+      'SigNoz·ClickHouse·Grafana 기반 플랫폼의 로컬 개발·검증 환경 구축',
+      'Kubernetes에서 대용량 조회 시 발생하는 메모리 부족(OOM) 현상을 재현하고 원인 분석',
+      'ClickHouse 조회 제한·메모리 설정을 검증해 OOM 발생을 완화하고 장기 지표 집계 문제 분석',
+      '포털·조회 서비스·Grafana 연동 오류 수정 및 회귀 검증',
+    ],
+    tags: ['Go', 'Spring Boot', 'SigNoz', 'ClickHouse', 'Grafana', 'Kubernetes', 'Docker'],
+  },
   {
     period: '2025.11 - 2026.05',
     company: '클로우플레이크',
@@ -118,6 +142,26 @@ const careers = [
 const projects = [
   {
     number: '01',
+    period: '2026.09 - 2026.12',
+    title: '모바일 대출 신청·전자약정 개선',
+    problem: '중단한 신청을 다시 진행할 수 있어야 했고, 여러 약정이 필요한 경우에도 모바일에서 절차가 이어져야 했습니다.',
+    role: '프리랜서 팀원으로 Java/Spring MVC 백엔드와 JSP 신청 화면 개발을 담당했습니다.',
+    decisions: ['진행 상태와 유효기간에 따른 신청 조회', '중단한 단계로 돌아갈 수 있도록 신청 상태 복원', '앱·외부 브라우저 간 화면 복귀 및 iOS Safari 전환 처리'],
+    result: '대출 신청 이어하기와 순차 전자약정을 구현하고, 신청 화면의 중복 조회와 불필요한 이벤트 호출을 줄였습니다.',
+    tags: ['Java', 'Spring MVC', 'MyBatis', 'Oracle', 'JSP'],
+  },
+  {
+    number: '02',
+    period: '2026.07 - 2026.08',
+    title: '통합 모니터링 플랫폼 안정화',
+    problem: '대용량 지표 조회에서 서비스 메모리 부족이 발생했고, 장기 지표 조회·집계 문제도 확인해야 했습니다.',
+    role: '프리랜서로 로컬 검증 환경을 구축하고, 조회 장애를 재현해 원인을 분석하고 연동 오류를 수정했습니다.',
+    decisions: ['Kubernetes 환경에서 대용량 조회 장애 재현', 'ClickHouse 조회 제한 및 메모리 설정 검증', '포털과 Grafana 연동 수정 후 회귀 테스트'],
+    result: '대용량 조회 시 발생하던 메모리 부족 현상을 완화하고, 수정한 연동 흐름을 검증했습니다.',
+    tags: ['SigNoz', 'ClickHouse', 'Grafana', 'Kubernetes'],
+  },
+  {
+    number: '03',
     period: '2025',
     title: '공공 수력 검침 시스템 웹 리뉴얼',
     problem: 'C# 데스크톱 중심 업무를 브라우저에서 운영할 수 있는 구조로 전환해야 했습니다.',
@@ -127,7 +171,7 @@ const projects = [
     tags: ['React', 'TypeScript', 'gRPC-Web', 'Nginx'],
   },
   {
-    number: '02',
+    number: '04',
     period: '2025',
     title: '수력 고속저장 데이터 분석 시스템',
     problem: '실시간 수집 데이터의 송수신, 저장, 분석, 모니터링과 현장 배포를 하나의 시스템으로 연결해야 했습니다.',
@@ -137,7 +181,7 @@ const projects = [
     tags: ['Golang', 'MQTT', 'InfluxDB', 'k3s', 'Grafana'],
   },
   {
-    number: '03',
+    number: '05',
     period: '2018 - 2024',
     title: '자동차 검사기기 및 해외 솔루션',
     problem: '여러 검사 장비의 서로 다른 통신 방식과 해외 현장의 설치·운영 조건을 함께 지원해야 했습니다.',
@@ -149,11 +193,11 @@ const projects = [
 ]
 
 const skillGroups: Array<[string, string[]]> = [
-  ['Backend', ['Golang', 'Node.js', 'Java Spring', 'REST API', 'gRPC-Web', 'Protocol Buffers']],
-  ['Frontend', ['React', 'TypeScript', 'Angular', 'AngularJS', 'Vue.js', 'Vite', 'Next.js']],
+  ['Backend', ['Golang', 'Java', 'Spring MVC', 'Spring Boot', 'MyBatis', 'Tomcat', 'Node.js', 'REST API', 'gRPC-Web', 'Protocol Buffers']],
+  ['Frontend', ['React', 'TypeScript', 'Angular', 'AngularJS', 'Vue.js', 'Vite', 'Next.js', 'JSP/JSTL', 'jQuery']],
   ['Infra / DevOps', ['Docker', 'Docker Compose', 'Kubernetes', 'k3s', 'Helm', 'AWS', 'Nginx', 'Jenkins', 'GitLab CI/CD']],
-  ['Observability', ['Prometheus', 'Grafana', 'InfluxDB', 'RUM', 'Lighthouse', 'WebPageTest']],
-  ['Database', ['PostgreSQL', 'MariaDB', 'MySQL', 'SQLite', 'MS Access', 'RDBMS']],
+  ['Observability', ['Prometheus', 'Grafana', 'SigNoz', 'InfluxDB', 'RUM', 'Lighthouse', 'WebPageTest']],
+  ['Database', ['Oracle', 'ClickHouse', 'PostgreSQL', 'MariaDB', 'MySQL', 'SQLite', 'MS Access', 'RDBMS']],
   ['Industrial / Desktop', ['MQTT', 'Modbus', 'TCP/IP', 'Socket', 'RS232', 'RS422', 'Win32 API', 'Wails', 'NSIS']],
 ]
 
@@ -192,9 +236,9 @@ export function App() {
       <section className="hero" aria-labelledby="hero-title" id="top">
         <div className="hero__copy">
           <p className="eyebrow">Portfolio dossier</p>
-          <h1 id="hero-title">서비스와 현장을 함께 이해하는 풀스택/Golang 개발자</h1>
+          <h1 id="hero-title">서비스와 현장을 함께 이해하는 Go·Java 풀스택 개발자</h1>
           <p>
-            웹 서비스, 산업 장비, 인프라 운영을 함께 경험하며 제한된 환경에서도 운영 가능한 결과물을 만드는 데 집중해 왔습니다.
+            금융 웹 서비스, 통합 모니터링, 산업 장비를 개발하고 운영해 왔습니다. 최근에는 모바일 대출 신청 흐름을 개선하고 대용량 지표 조회의 메모리 문제를 분석했습니다.
           </p>
           <div className="hero__actions">
             <a className="button button--primary" href={`mailto:${email}`}>이메일 문의</a>
@@ -205,7 +249,7 @@ export function App() {
         <aside className="hero__dossier" aria-label="핵심 요약">
           <div className="dossier-card">
             <span>Current focus</span>
-            <strong>Golang · React · Infra · Industrial Systems</strong>
+            <strong>Go · Java · React · 인프라 운영</strong>
           </div>
           <dl className="stat-grid">
             {summaryStats.map((item) => (
@@ -261,7 +305,7 @@ export function App() {
       <section className="section" id="career" aria-labelledby="career-title">
         <p className="eyebrow">Career Timeline</p>
         <h2 id="career-title">주요 경력과 실제 담당 범위</h2>
-        <p className="section-lead">2014년부터 웹, 산업 장비, 인프라 운영을 오가며 맡은 핵심 업무를 최근 순으로 정리했습니다.</p>
+        <p className="section-lead">금융 서비스, 모니터링, 웹과 산업 장비 프로젝트에서 맡은 주요 업무를 최근 순으로 정리했습니다.</p>
         <div className="timeline">
           {careers.map((career) => (
             <article className="timeline-card" key={`${career.company}-${career.period}`}>
@@ -322,7 +366,7 @@ export function App() {
       </section>
       </main>
       <footer className="site-footer">
-        <div><strong>박민재</strong><p>Golang · Full-stack · Infra · Industrial Systems</p></div>
+        <div><strong>박민재</strong><p>Go · Java · Full-stack · Infra</p></div>
         <a href="#top">맨 위로</a>
         <details className="privacy-notice">
           <summary>개인정보·방문 통계 안내</summary>
@@ -332,7 +376,7 @@ export function App() {
             <p><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare 개인정보처리방침 <ExternalLabel /></a></p>
           </div>
         </details>
-        <small>© 2026 Park Minjae. Last updated July 2026.</small>
+        <small>© 2026 Park Minjae. 경력 정보 기준: <time dateTime="2026-12-30">2026년 12월 30일</time>.</small>
       </footer>
     </>
   )
